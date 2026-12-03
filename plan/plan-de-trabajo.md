@@ -11,10 +11,10 @@
 
 | Sprint | Cierre | Qué entregamos |
 | :--- | :--- | :--- |
-| **0. Arranque** | Jueves 19 de noviembre | Repositorio público con la carpeta `plan` |
-| **1. Montaje** | Jueves 26 de noviembre | Dos VMs, red, SSH e instantáneas |
-| **2. Servicios** | Jueves 10 de diciembre | Usuarios, firewall, scripts, procesos y Docker |
-| **3. Cierre** | Jueves 17 de diciembre | Imagen en Docker Hub, Kubernetes y sitio web |
+| **0. Arranque** | Viernes 20 de noviembre | Repositorio público con la carpeta `plan` |
+| **1. Montaje** | Viernes 27 de noviembre | Dos VMs, red, SSH e instantáneas |
+| **2. Servicios** | Viernes 11 de diciembre | Usuarios, firewall, scripts, procesos y Docker |
+| **3. Cierre** | Viernes 18 de diciembre | Imagen en Docker Hub, Kubernetes y sitio web |
 
 ## Reglas del grupo
 
