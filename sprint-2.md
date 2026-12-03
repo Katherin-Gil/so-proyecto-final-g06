@@ -79,6 +79,8 @@ Comandos: `ps -eo pid,ppid,stat,comm`, `top`, `pstree -p`, `pgrep -l [proceso]`,
 
  
 * **Paso 4: Usar Docker sin $sudo:**
+<img width="1280" height="874" alt="imagen" src="https://github.com/user-attachments/assets/0a9c03ae-0327-49e8-a621-8fb9f83addfe" />
+
 * **Paso 5: Habilitar servicio:**
 * **Paso 6: Verificar la instalación:**
 * **Paso 7: Ver donde Docker guarda los datos:**
