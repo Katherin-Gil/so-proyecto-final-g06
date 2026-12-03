@@ -75,7 +75,8 @@ Comandos: `ps -eo pid,ppid,stat,comm`, `top`, `pstree -p`, `pgrep -l [proceso]`,
 
 
 * **Paso 3: Instalar Docker Engine:**
-*
+<img width="1920" height="1080" alt="imagen" src="https://github.com/user-attachments/assets/6f1f59ec-4ba0-4ec7-bbe0-cddba0ffa86c" />
+
  
 * **Paso 4: Usar Docker sin $sudo:**
 * **Paso 5: Habilitar servicio:**
