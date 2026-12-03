@@ -65,11 +65,12 @@ Comandos: `ps -eo pid,ppid,stat,comm`, `top`, `pstree -p`, `pgrep -l [proceso]`,
 
 ## 8. Docker Engine
 * **Paso 1: Revision y desinstalación de paquetes en conflicto.**
-<img width="1305" height="620" alt="imagen" src="https://github.com/user-attachments/assets/3480628b-f3a0-4f4d-aa9f-3c8fb5ea0f26" />
+<img width="1919" height="1079" alt="ArchivosConflicto" src="https://github.com/user-attachments/assets/0b2c7b7f-c080-40b9-a719-8ff3cb21d3b2" />
 
 
 * **Paso 2: Configurar repositorio oficial.**
-<img width="1680" height="1050" alt="imagen" src="https://github.com/user-attachments/assets/84f6d0fb-8064-4209-a680-745158b54672" />
+* <img width="1920" height="1080" alt="imagen" src="https://github.com/user-attachments/assets/b2b8b435-a066-4aa9-878b-bbabae6dbed6" />
+* 
 
 * **Paso 3: Instalar Docker Engine:**
 * **Paso 4: Usar Docker sin $sudo:**
