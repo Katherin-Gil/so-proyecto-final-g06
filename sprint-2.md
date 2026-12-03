@@ -69,9 +69,9 @@ Comandos: `ps -eo pid,ppid,stat,comm`, `top`, `pstree -p`, `pgrep -l [proceso]`,
 
 
 * **Paso 2: Configurar repositorio oficial.**
-* <img width="1920" height="1080" alt="imagen" src="https://github.com/user-attachments/assets/b2b8b435-a066-4aa9-878b-bbabae6dbed6" />
-* <img width="1920" height="1080" alt="imagen" src="https://github.com/user-attachments/assets/fdfe375b-ac11-4fc0-b87f-f612f5a35faa" />
-* <img width="1920" height="1080" alt="imagen" src="https://github.com/user-attachments/assets/94d08dc8-30eb-4f35-85d8-b85e0e6e6924" />
+<img width="1920" height="1080" alt="imagen" src="https://github.com/user-attachments/assets/b2b8b435-a066-4aa9-878b-bbabae6dbed6" />
+<img width="1920" height="1080" alt="imagen" src="https://github.com/user-attachments/assets/fdfe375b-ac11-4fc0-b87f-f612f5a35faa" />
+<img width="1920" height="1080" alt="imagen" src="https://github.com/user-attachments/assets/94d08dc8-30eb-4f35-85d8-b85e0e6e6924" />
 
 
 * **Paso 3: Instalar Docker Engine:**
