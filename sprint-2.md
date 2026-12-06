@@ -23,13 +23,21 @@ Comandos: `sudo usermod -aG sudo [usuario1]`, `sudo chmod 640 [archivo]`, `sudo 
 ![Captura 2: pruebas de sudo y cambios de permisos]()
 
 ## 3. Firewall
-Activamos el firewall (UFW en Debian) permitiendo SSH y negando lo demás. Levantamos un servidor en el puerto 8080 y probamos con `curl` desde la VM gráfica.
+Activamos el firewall (`ufw`) en `g06-consola` permitiendo SSH y bloqueando el resto de conexiones . Levantamos un servidor en el puerto `8080` y probamos desde `g06-grafica` con `curl` antes y después de abrir el puerto.
 
-Comandos: `sudo ufw enable`, `sudo ufw allow ssh`, `sudo ufw status verbose`, `python3 -m http.server 8080` (en consola), `curl http://[IP-consola]:8080` (desde gráfica), `sudo ufw allow 8080/tcp`.
+Comandos: `sudo ufw default deny incoming`, `sudo ufw default allow outgoing`, `sudo ufw allow ssh`, `sudo ufw --force enable`, `sudo ufw status verbose`, `python3 -m http.server 8080 &`, `ss -tuln | grep 8080`, `curl -I --connect-timeout 5 http://192.168.56.102:8080`, `sudo ufw allow 8080/tcp`, `sudo ufw status numbered`, `curl -I http://192.168.56.102:8080`.
 
-* **Estado del Firewall y los dos curl (falla y responde):**
-![Captura 3: estado de ufw y curl fallido]()
-![Captura 4: curl exitoso tras abrir el puerto]()
+* **Firewall activo solo con SSH  (`g06-consola`):**
+![Estado inicial de ufw](img/03.1-firewall-estado-inicial.png)
+
+* **Prueba con `curl` desde `g06-grafica` con el puerto 8080 cerrado (falla por timeout):**
+![Curl fallido en puerto 8080](img/03.2-firewall-curl-falla.png)
+
+* **Apertura del puerto `8080/tcp` en `g06-consola`:**
+![Puerto 8080 habilitado en ufw](img/03.3-firewall-puerto-8080-abierto.png)
+
+* **Prueba con `curl` desde `g06-grafica` tras abrir el puerto 8080 (`200 OK`):**
+![Curl exitoso en puerto 8080](img/03.4-firewall-curl-responde.png)
 
 ## 4. Llave SSH y actualización
 Generamos el par de llaves en la VM gráfica, copiamos la pública a la consola y entramos sin contraseña. Actualizamos el sistema.
@@ -101,7 +109,7 @@ Pantalla continua y sin cortes. Cada integrante muestra su parte, dice su nombre
 | Integrante | Qué hizo | Commits |
 | :--- | :--- | :--- |
 | Katherin | Creó las páginas del sitio, la plantilla y revisó la ficha | 1 |
-| Daniel | [Qué hizo] | [Número] |
+| Daniel | Configuré el firewall UFW en Debian y probé la conexión del puerto 8080 con curl desde openSUSE | 2 |
 | Dylan | [Qué hizo] | [Número] |
 | Samuel | Instalación, creacion de repositorio, capturas de imagen, purebas con YAML | 7 |
 
