@@ -11,16 +11,71 @@ creamos un usuario por integrante, el grupo `proyecto` y la carpeta `/srv/proyec
 
 Comandos: `sudo groupadd proyecto`, `sudo useradd -m -g proyecto [usuario]`, `sudo mkdir /srv/proyecto`, `sudo chown root:proyecto /srv/proyecto`, `sudo chmod 770 /srv/proyecto`, `id [usuario]`, `getent group proyecto`, `ls -ld /srv/proyecto/`.
 
-* **Acceso permitido y denegado:**
-![Captura 1: id, getent y ls -ld, con acceso permitido y negado])()
+**Captura creacion "proyecto" y creacion usuarios**
+![Captura 1 Sprint2](img/Dylan-Caps-SO-Sprint2_Comandos/Captura%201%20Sprint2.jpeg)
+
+-Se ejecuta el comando  `sudo groupadd proyecto`-
+
+![Captura sudo groupadd proyecto](img/Dylan-Caps-SO-Sprint2_Comandos/sudo%20groupadd%20proyecto.png)
+
+-Se ejecuta el comando  `sudo useradd -m -g /bin /bash -g proyecto [usuario]`- Para Dylan, Daniel, Katherin, Samuel y el usuario externo
+
+![Captura Creacion usuarios](img/Dylan-Caps-SO-Sprint2_Comandos/Creacion%20usuarios.png)
+
+El usuario `daniel` ya existía debido a que el fue el creador de la maquina virtual
+
+
+-Se ejecuta el comando  `sudo passwd dylan` y `sudo passwd externo`- Esto debido a que solo se necesitaba iniciar sesión o cambiar de usuario con un miembro del grupo y un usuario externo para hacer las pruebas de accesos permitidos y denegados. 
+![Captura siguiente comando](img/Dylan-Caps-SO-Sprint2_Comandos/Captura%20siguiente%20comando)
+
+Por otra parte se ejecuta `sudo usermod -g proyecto daniel ` para cambiar el grupo principal gid de daniel para cambiarlo al proyecto (1001)
+
+Para comprobar que todo este bien ejecutamos `for u in dylan daniel samuel katherin externo; do id $u; done` lo cual nos permite ver los usuarios que hemos creado y al gid que pertenecen. Como se puede apreciar los usuarios dylan, daniel, samuel y katherin pertenecen al gid=1001(proyecto) mientras que el usuario externo pertenece a su propio gid=1004(externo)
+
+
+**Captura creacion carpeta compartida y comprobacion de acceso permitido y denegado**
+
+![Captura 2 Sprint2](img/Dylan-Caps-SO-Sprint2_Comandos/Captura%202%20Sprint%202.png)
+-En esta captura se puede evidenciar la creacion de la carpeta compartida con el comando `sudo mkdir /srv/proyecto`
+
+-Posteriormente se ejecuta el comando `sudo chown root:proyecto /srv/proyecto` con la intencion de asignar a root como propietario y al grupo proyecto como grupo dueño de la carpeta.
+
+-Luego ejecutamos `sudo chmod 770 /srv/proyecto` para configurar permisos de lectura, escritura y ejecución (rwx) únicamente para el propietario (root) y para el grupo (proyecto), bloqueando por completo (---) a cualquier otro usuario.
+
+-`id [usuario]` lo ejecutamos para comprobar que el usuario, en este caso `dylan`, pertenezca al gid `1001` y este en el grupo principal `proyecto`
+
+-`getent group proyecto` lo ejecutamos para verificar que el grupo proyecto exista y tenga el gid 1001 haciendo la comparativa con el usuario y confirmando que este pertenece al mismo grupo y al mismo gid
+
+-`ls -ld /srv/proyecto/` Muestra los permisos y propietarios aplicados (drwxrwx--- 2 root proyecto).
+
+-`su - dylan -c "touch /srv/proyecto/prueba.txt && ls -l /srv/proyecto/"` Se inicia sesion temporalmente con el usuario `dylan`, el cual crea el archivo `prueba.txt` dentro de /srv/proyecto y lista el contenido, demostrando que un miembro del grupo tiene acceso de lectura y escritura.
+
+-`su - externo -c "ls /srv/proyecto/"` Intenta listar el contenido del directorio usando el usuario `externo` (que no pertenece al grupo proyecto), demostrando que el sistema responde con `Permiso denegado`.
 
 ## 2. sudo y permisos
 Asignamos sudo a un usuario y se lo negamos a otro. Mostramos un ejemplo de `chmod` y `chown`. Indicamos que el grupo de administradores en Debian es `sudo`.
 
-Comandos: `sudo usermod -aG sudo [usuario1]`, `sudo chmod 640 [archivo]`, `sudo chown [usuario2]:[grupo] [archivo]`, `sudo -l -U [usuario]`.
+Comandos: `sudo usermod -aG sudo [usuario1]`, `sudo touch [grupo] [archivo]`, `sudo chmod 640 [archivo]`, `sudo chown [usuario2]:[grupo] [archivo]`, `ls -l [grupo] [archivo]`.
 
 * **sudo permitido, sudo negado, chmod y chown:**
-![Captura 2: pruebas de sudo y cambios de permisos]()
+![Captura 2 Sprint2](img/Dylan-Caps-SO-Sprint2_Comandos/Punto%202%20Sprint%202.png)
+
+-`sudo usermod -aG sudo [usuario1]` Agrega al usurio `dylan` como miembro secundario del grupo sudo para otorgarle privilegios administrativos.
+
+-`sudo -l -U dylan` Lista los permisos de sudo del usuario `dylan`, confirmando (ALL : ALL) ALL.
+
+-`sudo -l -U externo` Verifica los permisos de sudo del usuario `externo`, mostrando User externo is not allowed to run sudo on g06-consola.
+
+-`sudo touch [grupo] [archivo]` Crea el archivo de prueba config.txt dentro de /srv/proyecto/.
+
+-`sudo chmod 640 [archivo]`Establece permisos 640 (-rw-r-----: lectura y escritura para el dueño, solo lectura para el grupo `proyecto`, y sin acceso para otros).
+
+-`sudo chown [usuario2]:[grupo] [archivo]`Cambia el propietario del archivo a dylan y el grupo a proyecto.
+
+-`ls -l [grupo] [archivo]` Verifica en la consola que el archivo quedó con -rw-r----- 1 dylan proyecto, confirmando que `dylan` ahora es el propietario con permisos de lectura y escritura (`rw-`), el grupo `proyecto` tiene solo lectura (`r--`), y los demás usuarios no tienen acceso (`---`).
+
+-`su - externo -c "sudo lss /root"` Intenta ejecutar un comando privilegiado como externo, pero sudo detiene la ejecución al no tener un terminal interactivo para leer la contraseña (a terminal is required to read the password).
+
 
 ## 3. Firewall
 Activamos el firewall (`ufw`) en `g06-consola` permitiendo SSH y bloqueando el resto de conexiones . Levantamos un servidor en el puerto `8080` y probamos desde `g06-grafica` con `curl` antes y después de abrir el puerto.
@@ -44,16 +99,58 @@ Generamos el par de llaves en la VM gráfica, copiamos la pública a la consola 
 
 Comandos: `ssh-keygen -t ed25519`, `ssh-copy-id [usuario]@[IP-consola]`, `ssh [usuario]@[IP-consola]` (sin contraseña), `sudo apt update && sudo apt upgrade -y`.
 
-* **Ingreso por llave y actualización terminada:**
-![Captura 5: ssh sin contraseña y apt upgrade finalizado]()
+
+![SSH 1 Sprint2](img/Dylan-Caps-SO-Sprint2_Comandos/SSH%20Imagen%201.jpeg)
+
+-Ejecutamos `ssh-keygen -t ed25519` para generar un par de llaves criptográficas (privada y pública) usando el algoritmo Ed25519 en g06-grafica para autenticarnos sin depender de escribir la contraseña cada vez.
+
+-Ejecutamos `ssh-copy-id [usuario]@[IP-consola]`, el cual copia la llave pública (id_ed25519.pub) desde g06-grafica hacia el archivo de llaves autorizadas del usuario daniel en g06-consola (IP 192.168.56.102).
+
+-Posteriormente ejecutamos `ssh daniel@192.168.56.102` para abrir una sesión remota en g06-consola como daniel usando la llave ya instalada, sin pedir contraseña.
+
+-Por ultimo ejecutamos `sudo apt update && sudo apt upgrade -y` ya dentro de g06-consola, esto permite refrescar la lista de paquetes disponibles en los repositorios (apt update) y luego instalar las actualizaciones disponibles (apt upgrade -y) respondiendo automáticamente que sí (-y) a las confirmaciones.
+
+
+
+Para saber la ip de la consola ejecutamos `ip -4 addr show` directamente en la consola de Debian
+
+![SSH 1 Sprint2](img/Dylan-Caps-SO-Sprint2_Comandos/Consola%20ip.png)
+
+
 
 ## 5. Script gráfico
 Creamos un script en Bash que hace una tarea útil con archivos (función, if, ciclo y comentarios). Lo ejecutamos desde un lanzador `.desktop` con ícono.
 
 Comandos: `nano mi_script.sh`, `chmod +x mi_script.sh`, `nano ~/.local/share/applications/miscript.desktop`.
 
-* **Código en el repositorio y ejecución desde el ícono:**
-![Captura 6: script gráfico ejecutándose desde el menú de aplicaciones]()
+
+![Imagen 1-5. Script gráfico](img/Dylan-Caps-SO-Sprint2_Comandos/5.Script%20gráfico%20img1.jpeg)
+
+
+![Imagen 2-5. Script gráfico](img/Dylan-Caps-SO-Sprint2_Comandos/5.Script%20gráfico%20img2.jpeg)
+- **Código implementado en`~/mi_script.sh`:**
+  ```bash
+  #!/bin/bash
+  # Script en Bash con funcion, if y ciclo para revisar archivos
+  DIR_OBJETIVO="$HOME/Documentos"
+  contar_archivos() {
+  local total=0
+  if [ -d "$DIR_OBJETIVO" ]; then
+  for elemento in "$DIR_OBJETIVO"/*; do
+    if [ -f "$elemento" ]; then
+      total=$((total + 1))
+  fi
+  done
+   echo "Directorio: $DIR_OBJETIVO"
+  echo "Cantidad de archivos: $total"
+  else
+   echo "No existe el directorio: $DIR_OBJETIVO"
+   fi
+  }
+  contar_archivos
+  read -p "Presiona Enter para salir..."
+
+
 
 ## 6. Script de consola
 Script con un argumento, validaciones, mensajes claros y código de salida distinto de cero cuando falle. Hace copia de seguridad de `/srv/proyecto`.
@@ -110,7 +207,7 @@ Pantalla continua y sin cortes. Cada integrante muestra su parte, dice su nombre
 | :--- | :--- | :--- |
 | Katherin | Creó las páginas del sitio, la plantilla y revisó la ficha | 1 |
 | Daniel | Configuré el firewall UFW en Debian y probé la conexión del puerto 8080 con curl desde openSUSE | 2 |
-| Dylan | [Qué hizo] | [Número] |
+| Dylan | Ejecuté los comandos en la máquina virtual de debian para la creacion de usuarios, otorgación de permisos y posteriormente la revision de los mismos. Subí capturas al repositorio y armé el punto 1 y 2 del Sprint 2 | [Número] |
 | Samuel | Instalación, creacion de repositorio, capturas de imagen, purebas con YAML | 7 |
 
 
