@@ -291,7 +291,12 @@ if __name__ == "__main__":
 
 
 ## 8. Docker Engine
-* **Paso 1: Revision y desinstalación de paquetes en conflicto.**
+Instalamos Docker Engine en `g06-consola` (Debian) siguiendo la guía oficial de Docker para Debian.
+
+* **Paso 1: Revisión y desinstalación de paquetes en conflicto.**
+Comando: `for pkg in docker.io docker-doc docker-compose podman-docker containerd runc; do sudo apt-get remove $pkg; done`.
+Quitamos los paquetes que pueden chocar con la versión oficial de Docker.
+
 <img width="1919" height="1079" alt="ArchivosConflicto" src="https://github.com/user-attachments/assets/0b2c7b7f-c080-40b9-a719-8ff3cb21d3b2" />
 
 
