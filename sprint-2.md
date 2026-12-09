@@ -329,7 +329,7 @@ Pantalla continua y sin cortes. Cada integrante muestra su parte, dice su nombre
 | :--- | :--- | :--- |
 | Katherin | Creó las páginas del sitio, la plantilla y revisó la ficha | 1 |
 | Daniel | Configuré el firewall UFW en Debian y probé la conexión del puerto 8080 con curl desde openSUSE | 2 |
-| Dylan | Ejecuté los comandos en la máquina virtual de debian para la creacion de usuarios, otorgación de permisos y posteriormente la revision de los mismos. Subí capturas al repositorio y armé el punto 1 y 2 del Sprint 2 | 19 |
+| Dylan | Ejecuté los comandos en la máquina virtual de debian para la creacion de usuarios, otorgación de permisos y posteriormente la revision de los mismos. Subí capturas al repositorio y armé el punto 1, 2, 4, 6 y 7 del Sprint 2 | 20 |
 | Samuel | Instalación, creacion de repositorio, capturas de imagen, purebas con YAML | 7 |
 
 
