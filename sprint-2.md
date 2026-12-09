@@ -157,16 +157,138 @@ Script con un argumento, validaciones, mensajes claros y código de salida disti
 
 Comandos: `nano backup.sh`, `./backup.sh /srv/proyecto`, `./backup.sh` (caso que falla).
 
-* **Caso que funciona y caso que falla:**
-![Captura 7: ejecución exitosa y fallida del script de consola]()
+
+- **Código implementado en `~/backup.sh`:**
+
+```bash
+  #!/bin/bash
+  # Script de respaldo para un directorio recibido como argumento
+  
+  ORIGEN="$1"
+  DESTINO_DIR="$HOME/respaldos"
+  FECHA=$(date +%Y%m%d_%H%M%S)
+  
+  # Validar que se haya pasado exactamente un argumento
+  if [ "$#" -ne 1 ]; then
+      echo "Error: debes indicar el directorio a respaldar. Uso: $0 /srv/proyecto" >&2
+      exit 1
+  fi
+  
+  # Validar que el directorio origen exista
+  if [ ! -d "$ORIGEN" ]; then
+      echo "Error: el directorio '$ORIGEN' no existe o no es un directorio." >&2
+      exit 2
+  fi
+  
+  # Crear carpeta destino si no existe y generar respaldo comprimido
+  mkdir -p "$DESTINO_DIR" || {
+      echo "Error: no se pudo crear el directorio de respaldos '$DESTINO_DIR'." >&2
+      exit 3
+  }
+  
+  ARCHIVO_RESPALDO="$DESTINO_DIR/respaldo_proyecto_$FECHA.tar.gz"
+  
+  if tar -czf "$ARCHIVO_RESPALDO" -C "$(dirname "$ORIGEN")" "$(basename "$ORIGEN")"; then
+      echo "Respaldo completado con exito en: $ARCHIVO_RESPALDO"
+      exit 0
+  else
+      echo "Error: fallo al crear el archivo de respaldo." >&2
+      exit 4
+  fi
+  ```
+
+![Imagen 1-6. Script consola](img/Dylan-Caps-SO-Sprint2_Comandos/6.Script%20de%20consola%20img1.jpeg)
+
+-Con `ssh daniel@192.168.56.102` Se inicia sesión en la consola desde la VM gráfica para poder pegar el `codigo implementado en ~/backup.sh`
+
+-Con `nano ~/backup.sh` abrimos el editor de texto en la consola para crear y guardar el código del script backup.sh en el directorio personal del usuario.
+
+-Con `chmod +x ~/backup.sh` Otorgamos permisos de ejecución (x) al archivo para que Linux permita correrlo directamente como un programa.
+
+-Con `echo $?` se muestra el código de salida del último comando ejecutado (0 significa que terminó sin errores).
+
+-Con `~/backup.sh` (sin argumentos): Provoca el caso que falla a propósito para verificar que el script valide la entrada, muestre el mensaje de error y termine con un código distinto de cero (1).
+
+![Imagen 2-6. Script consola](img/Dylan-Caps-SO-Sprint2_Comandos/6.Script%20de%20consola%20img2.jpeg)
+
+
+
 
 ## 7. Procesos
 Mostramos `ps`, `top/htop`, `pstree`, `pgrep`; usamos `kill`, `pkill`, `nice`, `renice`; leemos `/proc`. Mostramos procesos en estado R, S, T y Z usando el programa `zombi.py`.
 
 Comandos: `ps -eo pid,ppid,stat,comm`, `top`, `pstree -p`, `pgrep -l [proceso]`, `kill [PID]`, `pkill [nombre]`, `nice -n 10 [comando]`, `renice 5 -p [PID]`, `cat /proc/[PID]/status`, `python3 zombi.py`
 
-* **Comandos de procesos y el zombi:**
-![Captura 8: procesos en estado R, S, T y Z con ps]()
+- **Inspección inicial, búsqueda y árbol de procesos:**
+![Captura Procesos 1: ps, pgrep y pstree](img/Dylan-Caps-SO-Sprint2_Comandos/7.Procesos%20img1.jpeg)
+Desde la mv grafica iniciamos sesion por SHH en la consola para crear el script con `nano ~/zombi.py` y darle permisos de ejecución (`chmod +x ~/zombi.py`):
+
+Posteriormente escribimos los comandos para ejecutas los procesos de busqueda y listar `ps -eo pid,ppid,stat,comm | head -n 15`, `pgrep -l sshd`, `pstree -p | head -n 20`
+
+```python
+#!/usr/bin/env python3
+import os
+import sys
+import time
+
+def estado_r(duracion=12):
+    print(f"[R] PID {os.getpid()} en bucle activo por {duracion}s...")
+    fin = time.time() + duracion
+    x = 0
+    while time.time() < fin:
+        x = (x + 1) % 1000000
+
+def estado_s(duracion=25):
+    print(f"[S] PID {os.getpid()} durmiendo por {duracion}s...")
+    time.sleep(duracion)
+
+def estado_t(duracion=35):
+    print(f"[T] PID {os.getpid()} listo. Deten con: kill -STOP {os.getpid()}")
+    print(f"    Reanuda con: kill -CONT {os.getpid()}")
+    time.sleep(duracion)
+
+def estado_z(duracion=30):
+    pid = os.fork()
+    if pid == 0:
+        os._exit(0)
+    else:
+        print(f"[Z] Padre PID {os.getpid()} -> Hijo zombi PID {pid} por {duracion}s")
+        time.sleep(duracion)
+
+if __name__ == "__main__":
+    modo = sys.argv[1] if len(sys.argv) > 1 else "z"
+    if modo == "r":
+        estado_r()
+    elif modo == "s":
+        estado_s()
+    elif modo == "t":
+        estado_t()
+    else:
+        estado_z()
+```
+
+
+
+![Captura Procesos 2: ps, pgrep y pstree](img/Dylan-Caps-SO-Sprint2_Comandos/7.Procesos%20img2.jpeg)
+
+`nice -n 10 sleep 120 &` Ejecuta sleep 120  con un valor de niceness de 10 (menor prioridad de CPU respecto a lo normal) y lo envía a segundo plano (&), devolviendo el PID 1005.
+
+`cat /proc/1005/status | head -n 12` Lee el archivo virtual /proc/1005/status, donde el kernel expone el estado y atributos del proceso 1005, mostrando las primeras 12 líneas (Name: sleep, State: S (sleeping), Pid: 1005, PPid: 992, Uid, Gid, etc.).
+
+`renice 5 -p 1005` Intenta cambiar el valor nice del proceso 1005 a 5 (aumentar prioridad). Falla con Permiso denegado porque un usuario sin privilegios de root en Linux no puede disminuir el valor nice para dar más prioridad a un proceso.
+
+
+`~/zombi.py (s, t, z, r)` Inicia los modos en segundo plano (python3 ~/zombi.py s &, t &, z &, r &), mostrando los mensajes de ejecución de cada modo (como [T] PID 1032 listo..., [Z] Padre PID 1033 -> Hijo zombi PID 1034... y [R] PID 1035 en bucle activo...)
+
+
+![Captura Procesos 4: ps, pgrep y pstree](img/Dylan-Caps-SO-Sprint2_Comandos/7.Procesos%20img4.jpeg)
+
+`kill -STOP <PID>` Se envía la señal SIGSTOP al PID correspondiente al modo t (por ejemplo 1076 y luego 1101), pasando esos procesos al estado detenido (T) sin terminarlos.
+
+`ps -eo pid,ppid,stat,comm,args | grep -E "PID|[z]ombi.py|defunct"` Al final se filtra la tabla de procesos y se evidencian en la columna STAT
+
+`pkill -9 -f zombi.py` busca y mata de forma inmediata todos los procesos cuya línea de comandos completa coincida con zombi.py.
+
 
 ## 8. Docker Engine
 * **Paso 1: Revision y desinstalación de paquetes en conflicto.**
