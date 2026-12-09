@@ -300,28 +300,50 @@ Quitamos los paquetes que pueden chocar con la versión oficial de Docker.
 <img width="1919" height="1079" alt="ArchivosConflicto" src="https://github.com/user-attachments/assets/0b2c7b7f-c080-40b9-a719-8ff3cb21d3b2" />
 
 
-* **Paso 2: Configurar repositorio oficial.**
+* **Paso 2: Configurar el repositorio oficial.**
+Comandos: `sudo apt update`, `sudo apt install ca-certificates curl`, descarga de la llave GPG de Docker y creación del archivo del repositorio, `sudo apt update`.
+Agregamos la llave y el repositorio oficial de Docker para instalar la versión actual.
+
 <img width="1920" height="1080" alt="imagen" src="https://github.com/user-attachments/assets/b2b8b435-a066-4aa9-878b-bbabae6dbed6" />
 <img width="1920" height="1080" alt="imagen" src="https://github.com/user-attachments/assets/fdfe375b-ac11-4fc0-b87f-f612f5a35faa" />
 <img width="1920" height="1080" alt="imagen" src="https://github.com/user-attachments/assets/94d08dc8-30eb-4f35-85d8-b85e0e6e6924" />
 
 
-* **Paso 3: Instalar Docker Engine:**
+* **Paso 3: Instalar Docker Engine.**
+
+Comando: `sudo apt install docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin`
+Instalamos Docker y sus componentes desde el repositorio oficial.
+
 <img width="1920" height="1080" alt="imagen" src="https://github.com/user-attachments/assets/6f1f59ec-4ba0-4ec7-bbe0-cddba0ffa86c" />
 
  
-* **Paso 4: Usar Docker sin $sudo:**
+* **Paso 4: Usar Docker sin sudo.**
+Comandos: `sudo usermod -aG docker $USER`, cerrar sesión y volver a entrar, `groups && docker ps && date`
+Agregamos nuestro usuario al grupo `docker`. Cerramos sesión y volvimos a entrar para que el grupo se aplicara. Con `docker ps` comprobamos que funciona sin `sudo`.
+
 <img width="1280" height="874" alt="imagen" src="https://github.com/user-attachments/assets/0a9c03ae-0327-49e8-a621-8fb9f83addfe" />
 
-* **Paso 5: Habilitar servicio:**
+* **Paso 5: Habilitar el servicio.**
+Comandos: `sudo systemctl enable --now docker`, `systemctl status docker`
+Con `enable` Docker arranca con el sistema y con `--now` lo iniciamos ya.
+
 <img width="1281" height="801" alt="imagen" src="https://github.com/user-attachments/assets/257a1f6e-9666-4e64-ab3c-c749fb0df2bf" />
 
-* **Paso 6: Verificar la instalación:**
+* **Paso 6: Verificar la instalación.**
+Comandos: `docker version`, `docker run hello-world`
+Docker descargó la imagen, creó un contenedor y mostró el mensaje, lo que confirma que la instalación funciona.
+
 <img width="1280" height="800" alt="imagen" src="https://github.com/user-attachments/assets/7ba678d1-47f6-415c-ac8d-3f9ff4bec33d" />
 
-* **Paso 7: Ver donde Docker guarda los datos:**
+* **Paso 7: Ver dónde Docker guarda los datos.**
+Comandos: `docker info | grep "Docker Root Dir"`, `df -h /var/lib/docker`
+Docker guarda sus datos en `/var/lib/docker`, que está en la partición `/var`. La hicimos de 12 GB para que quepan las imágenes.
+
 <img width="1280" height="874" alt="imagen" src="https://github.com/user-attachments/assets/e3607cb3-676b-41d0-95b7-9b7e1ae24e5f" />
 
+* **Paso 8: Por qué el grupo `docker` equivale a ser administrador.**
+
+El servicio de Docker corre como root y el grupo `docker` da acceso a su socket. Un miembro puede crear un contenedor que monte todo el disco del anfitrión y modificar cualquier archivo como root. Por eso lo usamos para la práctica, pero no es una medida de seguridad.
 
 
 ## Código del sprint
