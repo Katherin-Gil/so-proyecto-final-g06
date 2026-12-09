@@ -309,7 +309,11 @@ if __name__ == "__main__":
 <img width="1280" height="874" alt="imagen" src="https://github.com/user-attachments/assets/0a9c03ae-0327-49e8-a621-8fb9f83addfe" />
 
 * **Paso 5: Habilitar servicio:**
+<img width="1281" height="801" alt="imagen" src="https://github.com/user-attachments/assets/257a1f6e-9666-4e64-ab3c-c749fb0df2bf" />
+
 * **Paso 6: Verificar la instalación:**
+<img width="1280" height="800" alt="imagen" src="https://github.com/user-attachments/assets/7ba678d1-47f6-415c-ac8d-3f9ff4bec33d" />
+
 * **Paso 7: Ver donde Docker guarda los datos:**
 
 
