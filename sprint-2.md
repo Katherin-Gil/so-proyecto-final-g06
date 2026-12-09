@@ -315,6 +315,8 @@ if __name__ == "__main__":
 <img width="1280" height="800" alt="imagen" src="https://github.com/user-attachments/assets/7ba678d1-47f6-415c-ac8d-3f9ff4bec33d" />
 
 * **Paso 7: Ver donde Docker guarda los datos:**
+<img width="1280" height="874" alt="imagen" src="https://github.com/user-attachments/assets/e3607cb3-676b-41d0-95b7-9b7e1ae24e5f" />
+
 
 
 ## Código del sprint
