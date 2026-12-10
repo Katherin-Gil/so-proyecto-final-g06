@@ -351,9 +351,13 @@ El servicio de Docker corre como root y el grupo `docker` da acceso a su socket.
 
 
 ## Código del sprint
-El docente publicó el código en el campus 48 horas antes del cierre. Lo guardamos en la VM de consola y lo mostramos en el video.
+El docente publicó el código del grupo 06 en el campus: `YD06-KT8T`. Lo guardamos en el home del usuario principal de las dos VMs.
 
-Comandos: `echo "XX00-AB12" > codigo_sprint2.txt`, `cat codigo_sprint2.txt`, `date`.
+Comandos: `echo "YD06-KT8T" > ~/codigo_sprint2.txt`, `cat ~/codigo_sprint2.txt`, `date`.
+
+![Codigo sprint 2 grafica](img/codigo-grafica-sprint02.png)
+![Codigo sprint 2 consola](img/codigo-consola-sprint02.png)
+
 
 ## Video del sprint 
 Pantalla continua y sin cortes. Cada integrante muestra su parte, dice su nombre y qué hizo en los primeros 10 segundos, y aparece su cara
@@ -365,7 +369,7 @@ Pantalla continua y sin cortes. Cada integrante muestra su parte, dice su nombre
 | Integrante | Qué hizo | Commits |
 | :--- | :--- | :--- |
 | Katherin | Creó las páginas del sitio, la plantilla y revisó la ficha | 1 |
-| Daniel | Configuré el firewall UFW en Debian y probé la conexión del puerto 8080 con curl desde openSUSE | 2 |
+| Daniel | Configuré el firewall UFW en Debian, probé la conexión del puerto 8080 con curl desde openSUSE, subir imágenes del código a la carpeta img y editar el sprint 2 en el apartado de "Código del sprint" | 5 |
 | Dylan | Ejecuté los comandos en la máquina virtual de debian para la creacion de usuarios, otorgación de permisos y posteriormente la revision de los mismos. Subí capturas al repositorio y armé el punto 1, 2, 4, 6 y 7 del Sprint 2 | 20 |
 | Samuel | Instalación, creacion de repositorio, capturas de imagen, purebas con YAML | 15 |
 
