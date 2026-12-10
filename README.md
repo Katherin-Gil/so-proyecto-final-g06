@@ -6,7 +6,7 @@ Este es el repositorio oficial del proyecto final. Aquí se documenta el proceso
 
 ## Objetivo
 
-Montar dos máquinas virtuales con Linux en VirtualBox, configurarlas, publicas en Docker Hub una imagen propia, desplegarla en Kubernetes y contar lo que hicimos en este sitio.
+Montar dos máquinas virtuales con Linux en VirtualBox, configurarlas, publicar en Docker Hub una imagen propia, desplegarla en Kubernetes y contar lo que hicimos en el sitio web.
 
 ## Integrantes y lo que hizo cada uno
 
@@ -19,7 +19,7 @@ Montar dos máquinas virtuales con Linux en VirtualBox, configurarlas, publicas 
 
 ## Distribuciones del grupo
 
-| VM gráfica | VM de consola | Imagen base del Dockerfile |
+| VM gráfica | VM de consola | Imagen base del | Dockerfile |
 | :-- | :-- | :-- |
 | openSUSE Leap | Debian | AlmaLinux |
 
@@ -34,15 +34,28 @@ La versión elegida y su verificación están en la [ficha de versión](plan/fic
 
 ## Cuadro comparativo del instalador
 
-Aquí va el cuadro de mínimo 6 filas (instalador, herramienta de particionado, comando para instalar y actualizar paquetes, firewall, grupo de administradores y comando para iniciar y detener servicios).
+| Característica | openSUSE Leap (VM Gráfica) | Debian (VM Consola) | AlmaLinux (Imagen Docker) |
+| :-- | :-- | :-- | :-- |
+| **Instalador** | YaST (Interfaz gráfica) | Debian Installer (Texto/Gráfico) | Anaconda (Texto) |
+| **Herramienta de particionado** | YaST Partitioner / cfdisk | cfdisk / fdisk | parted / fdisk |
+| **Comando para instalar paquetes** | `sudo zypper install [paquete]` | `sudo apt install [paquete]` | `sudo dnf install [paquete]` |
+| **Comando para actualizar el sistema** | `sudo zypper update` | `sudo apt update && sudo apt upgrade` | `sudo dnf update` |
+| **Firewall** | `firewalld` | `ufw` (Uncomplicated Firewall) | `firewalld` |
+| **Grupo de administradores** | `wheel` | `sudo` | `wheel` | 
+| **Comando para iniciar un servicio** | `sudo systemctl start [servicio]` | `sudo systemctl start [servicio]` | `sudo systemctl start [servicio]` |
+| **Comando para detener un servicio** | `sudo systemctl stop [servicio]` | `sudo systemctl stop [servicio]` | `sudo systemctl stop [servicio]` |
 
 ## Conclusiones
 
-Aquí va un párrafo por integrante, con su nombre, de 4 a 6 líneas: qué aprendió, una dificultad con su solución y qué haría distinto.
+**Katherin:** Aprendí a gestionar un repositorio de GitHub y a coordinar el equipo para cumplir con los tiempos de entrega. Mi mayor dificultad fue organizar la documentación y asegurarme de que cada compañero subiera sus capturas con el formato correcto; lo solucioné creando una estructura clara en el repositorio y recordándoles las fechas de entrega. Haría distinto: empezar a organizar el repositorio y a asignar las tareas desde la primera semana, para no acumular tanto trabajo al final del semestre.
 
 ## Uso de inteligencia artificial
 
-Aquí aclaran que herramientas de IA usaron y para qué. Las evidencias y las explicaciones las producimos nosotros.
+En este proyecto utilizamos herramientas de IA (como DeepSeek) únicamente como apoyo para:
+1. Entender mensajes de error específicos (por ejemplo, al configurar el firewall o al instalar Docker).
+2. Revisar la ortografía y redacción de este README y de las páginas del sitio.
+
+**Declaración:** Todas las evidencias (capturas, videos, ejecuciones en vivo) y las explicaciones técnicas fueron producidas por nosotros. La IA no se usó para generar imágenes, videos, voces ni para redactar las explicaciones de los sprints. 
 
 ## Repositorio
 
