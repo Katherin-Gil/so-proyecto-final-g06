@@ -12,10 +12,10 @@ Montar dos máquinas virtuales con Linux en VirtualBox, configurarlas, publicar 
 
 | Integrante | Parte del proyecto | 
 | :-- | :-- |
-| **Katherin** | Coordinación y repositorio |
+| **Katherin** | Coordinación, repositorio y sitio web |
 | **Daniel** | Máquinas virtuales y red |
 | **Dylan** | Scripts, procesos y servicios |
-| **Samuel** | Docker, Kubernetes y sitio web |
+| **Samuel** | Docker y Kubernetes |
 
 ## Distribuciones del grupo
 
