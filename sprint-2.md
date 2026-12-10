@@ -25,6 +25,10 @@ Comandos: `sudo groupadd proyecto`, `sudo useradd -m -g proyecto [usuario]`, `su
 El usuario `daniel` ya existía debido a que el fue el creador de la maquina virtual
 
 
+En esta parte se puede evidenciar la creación del grupo "proyecto" y la creacion de los usuarios con el date correspondiente.
+![Captura Creacion usuarios](img/Dylan-Caps-SO-Sprint2_Comandos/Img%20Comprobacion+Fecha%20usuarios%20y%20grupo.jpeg)
+
+
 -Se ejecuta el comando  `sudo passwd dylan` y `sudo passwd externo`- Esto debido a que solo se necesitaba iniciar sesión o cambiar de usuario con un miembro del grupo y un usuario externo para hacer las pruebas de accesos permitidos y denegados. 
 ![Captura siguiente comando](img/Dylan-Caps-SO-Sprint2_Comandos/Captura%20siguiente%20comando)
 
