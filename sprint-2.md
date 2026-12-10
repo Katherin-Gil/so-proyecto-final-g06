@@ -297,8 +297,7 @@ Instalamos Docker Engine en `g06-consola` (Debian) siguiendo la guía oficial de
 Comando: `for pkg in docker.io docker-doc docker-compose podman-docker containerd runc; do sudo apt-get remove $pkg; done`.
 Quitamos los paquetes que pueden chocar con la versión oficial de Docker.
 
-<img width="1919" height="1079" alt="ArchivosConflicto" src="https://github.com/user-attachments/assets/0b2c7b7f-c080-40b9-a719-8ff3cb21d3b2" />
-
+<img width="1278" height="799" alt="imagen" src="https://github.com/user-attachments/assets/4b3316fc-5489-4e29-8ff9-7f1eb49ccfab" />
 
 * **Paso 2: Configurar el repositorio oficial.**
 Comandos: `sudo apt update`, `sudo apt install ca-certificates curl`, descarga de la llave GPG de Docker y creación del archivo del repositorio, `sudo apt update`.
