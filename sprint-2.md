@@ -26,6 +26,7 @@ El usuario `daniel` ya existía debido a que el fue el creador de la maquina vir
 
 
 En esta parte se puede evidenciar la creación del grupo "proyecto" y la creacion de los usuarios con el date correspondiente.
+Gracias al comando `ssh daniel@192.168.56.102` se puede ingresar desde la mv gráfica a la consola. Esto debido a que al configurar la llave SSH se puede ingresar directo.
 ![Captura Creacion usuarios](img/Dylan-Caps-SO-Sprint2_Comandos/Img%20Comprobacion+Fecha%20usuarios%20y%20grupo.jpeg)
 
 
