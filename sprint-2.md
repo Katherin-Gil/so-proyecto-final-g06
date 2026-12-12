@@ -111,7 +111,7 @@ Para saber la ip de la consola ejecutamos `ip -4 addr show` directamente en la t
 ## 5. Script gráfico
 Creamos un script en Bash que hace una tarea útil con archivos (función, if, ciclo y comentarios). Lo ejecutamos desde un lanzador `.desktop` con ícono.
 
-Comandos: `nano mi_script.sh`, `chmod +x mi_script.sh`, `nano ~/.local/share/applications/miscript.desktop`.
+Comandos: `nano ~/mi_script.sh`, `chmod +x ~/mi_script.sh`, `ls -l ~/mi_script.sh`, `mkdir -p ~/.local/share/applications`, `nano ~/.local/share/applications/miscript.desktop`, `~/mi_script.sh`
 
 ![Imagen 1-5. Script gráfico](img/Dylan-Caps-SO-Sprint2_Comandos/5.Script%20gráfico%20img1.jpeg)
 
