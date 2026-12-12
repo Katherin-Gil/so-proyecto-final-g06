@@ -52,9 +52,9 @@ Para comprobar que todo este bien ejecutamos `for u in dylan daniel samuel kathe
 * `su - externo -c "ls /srv/proyecto/"`. Intenta listar el contenido del directorio usando el usuario `externo` (que no pertenece al grupo proyecto), demostrando que el sistema responde con `Permiso denegado`.
 
 ## 2. sudo y permisos
-Asignamos sudo a un usuario y se lo negamos a otro. Mostramos un ejemplo de `chmod` y `chown`. Indicamos que el grupo de administradores en Debian es `sudo`.
+Otorgamos privilegios administrativos en Debian `(sudo` a `dylan`, verificamos que `externo` no tenga `sudo` y probamos `chmod` y `chown` sobre `/srv/proyecto/config.txt`.
 
-Comandos: `sudo usermod -aG sudo dylan`, `sudo -l -U dylan`, `sudo -l -U externo`, `sudo touch /srv/proyecto/config.txt`, `sudo chmod 640 /srv/proyecto/config.txt`, `sudo chown dylan:proyecto /srv/proyecto/config.txt`, `ls -l /srv/proyecto/config.txt`.
+Comandos:` sudo usermod -aG sudo dylan`, `sudo -l -U dylan`, `sudo -l -U externo`, `sudo touch /srv/proyecto/config.txt`, `sudo chmod 640 /srv/proyecto/config.txt`, `sudo chown dylan:proyecto /srv/proyecto/config.txt`, `ls -l /srv/proyecto/config.txt`, `su - externo -c "sudo lss /root"`
 
 ### sudo permitido, sudo negado, chmod y chown
   
