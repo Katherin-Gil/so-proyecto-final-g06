@@ -354,7 +354,7 @@ Pantalla continua y sin cortes. Cada integrante muestra su parte, dice su nombre
 | Integrante | Qué hizo | Commits |
 | :--- | :--- | :--- |
 | Katherin | Creó las páginas del sitio, la plantilla y corrigió el formato | 4 |
-| Daniel | Configuró el firewall UFW en Debian y probé la conexión del puerto 8080 con curl desde openSUSE | 2 |
+| Daniel | Configuró el firewall UFW en Debian, probé la conexión del puerto 8080 con curl desde openSUSE, subí las imágenes respectivas para la evidencia del apartado "Código del sprint" y modifique el apartado de que "hizo cada integrante"| 4 |
 | Dylan | Ejecutó los comandos en la máquina virtual de Debian para la creación de usuarios, otorgación de permisos y posteriormente la revisión de los mismos. Subí capturas al repositorio y armé el punto 1, 2, 4, 6 y 7 del Sprint 2 | 20 |
 | Samuel | Instalación de Docker Engine, capturas de imagen, pruebas con YAML | 15 |
 
