@@ -7,10 +7,9 @@
 - **Qué más:** el video de 4 minutos (al final de esta página), 2 commits por integrante y el archivo `codigo_sprint2.txt` en el home del usuario principal de la VM de consola. Todo se hace en la VM de consola, salvo lo que diga la guía.
 
 ## 1. Usuarios y grupo
-Creamos un usuario por integrante, el grupo `proyecto` y la carpeta `/srv/proyecto` con permisos de lectura, escritura y ejecución solo para root y el grupo `proyecto`.
+Creamos el grupo proyecto, los usuarios del equipo (dylan, daniel, samuel, katherin) dentro de dicho grupo y el usuario externo fuera de él, asignando contraseñas y verificando su identidad, grupos y estado de cuenta.
 
-Comandos: `sudo groupadd proyecto`, `sudo useradd -m -s /bin/bash -g proyecto [usuario]`, `sudo mkdir /srv/proyecto`, `sudo chown root:proyecto /srv/proyecto`, `sudo chmod 770 /srv/proyecto`, `id [usuario]`, `getent group proyecto`, `ls -ld /srv/proyecto/`.
-
+Comandos: `sudo groupadd proyecto`, `sudo useradd -m -s /bin/bash -g proyecto [usuario]`, `sudo useradd -m -s /bin/bash externo`, `sudo passwd [usuario]`, `sudo passwd -S [usuario]`, `sudo usermod -g proyecto daniel`, `for u in dylan daniel samuel katherin externo; do id $u; done`, `getent group proyecto`, `id [usuario]`, `sudo mkdir -p /srv/proyecto`, `sudo chown root:proyecto /srv/proyecto`, `sudo chmod 770 /srv/proyecto`, `ls -ld /srv/proyecto/`, `su - dylan -c "touch /srv/proyecto/prueba.txt && ls -l /srv/proyecto/"`, `su - externo -c "ls /srv/proyecto/"`
 # Creación del grupo y los usuarios
 
 ![Captura 1 Sprint2](img/Dylan-Caps-SO-Sprint2_Comandos/Captura%201%20Sprint2.jpeg)
