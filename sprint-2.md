@@ -344,9 +344,9 @@ Comandos: `echo "YD06-KT8T" > ~/codigo_sprint2.txt`, `cat ~/codigo_sprint2.txt`,
 
 
 ## Video del sprint 
-Pantalla continua y sin cortes. Cada integrante muestra su parte, dice su nombre y qué hizo en los primeros 10 segundos, y aparece su cara
+A continuación, presentamos el video de nuestro Sprint 2, donde cada integrante explica la parte que desarrolló:
 
-[Enlace del video de YouTube aquí]
+[Enlace del video de YouTube aquí](https://youtu.be/NbyRv84IboY)
 
 ## Lo que hizo cada integrante en este sprint
 
