@@ -92,7 +92,7 @@ Comandos: `sudo ufw default deny incoming`, `sudo ufw default allow outgoing`, `
 ## 4. Llave SSH y actualización
 Generamos el par de llaves en la VM gráfica, copiamos la pública a la consola y entramos sin contraseña. Actualizamos el sistema.
 
-Comandos: `ssh-keygen -t ed25519`, `ssh-copy-id [usuario]@[IP-consola]`, `ssh [usuario]@[IP-consola]` (sin contraseña), `sudo apt update && sudo apt upgrade -y`.
+Comandos: `ip -4 addr show`, `ssh-keygen -t ed25519`, `ssh-copy-id [usuario]@[IP-consola]`, `ssh [usuario]@[IP-consola]`, `sudo apt update && sudo apt upgrade -y`.
 
 * **Primero, obtenemos la IP de la consola**
 Para saber la ip de la consola ejecutamos `ip -4 addr show` directamente en la terminal de la consola de Debian(g06-consola)
