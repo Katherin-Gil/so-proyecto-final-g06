@@ -336,9 +336,13 @@ Docker guarda sus datos en `/var/lib/docker`, que está en la partición `/var`.
 * Por eso lo usamos para la práctica, pero no es una medida de seguridad.
 
 ## Código del sprint
-El docente publicó el código en el campus 48 horas antes del cierre. Lo guardamos en la VM de consola y lo mostramos en el video.
+El docente publicó el código del grupo 06 en el campus: `YD06-KT8T`. Lo guardamos en el home del usuario principal de las dos VMs.
 
-Comandos: `echo "YD06-KT8T" > codigo_sprint2.txt`, `cat codigo_sprint2.txt`, `date`.
+Comandos: `echo "YD06-KT8T" > ~/codigo_sprint2.txt`, `cat ~/codigo_sprint2.txt`, `date`.
+
+![Codigo sprint 2 grafica](img/codigo-grafica-sprint02.png)
+![Codigo sprint 2 consola](img/codigo-consola-sprint02.png)
+
 
 ## Video del sprint 
 Pantalla continua y sin cortes. Cada integrante muestra su parte, dice su nombre y qué hizo en los primeros 10 segundos, y aparece su cara
