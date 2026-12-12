@@ -7,11 +7,11 @@
 - **Qué más:** el video de 4 minutos (al final de esta página), 2 commits por integrante y el archivo `codigo_sprint2.txt` en el home del usuario principal de la VM de consola. Todo se hace en la VM de consola, salvo lo que diga la guía.
 
 ## 1. Usuarios y grupo
-Creamos el grupo proyecto, los usuarios del equipo (dylan, daniel, samuel, katherin) dentro de dicho grupo y el usuario externo fuera de él, asignando contraseñas y verificando su identidad, grupos y estado de cuenta.
+Creamos el grupo proyecto, los usuarios del equipo (dylan, daniel, samuel, katherin) dentro de dicho grupo y el usuario externo fuera de él, asignando contraseñas y verificando su identidad, grupos y estado de cuenta. Además, creamos la carpeta /srv/proyecto con acceso solo para root y el grupo proyecto.
 
 Comandos: `sudo groupadd proyecto`, `sudo useradd -m -s /bin/bash -g proyecto [usuario]`, `sudo useradd -m -s /bin/bash externo`, `sudo passwd [usuario]`, `sudo passwd -S [usuario]`, `sudo usermod -g proyecto daniel`, `for u in dylan daniel samuel katherin externo; do id $u; done`, `getent group proyecto`, `id [usuario]`, `sudo mkdir -p /srv/proyecto`, `sudo chown root:proyecto /srv/proyecto`, `sudo chmod 770 /srv/proyecto`, `ls -ld /srv/proyecto/`, `su - dylan -c "touch /srv/proyecto/prueba.txt && ls -l /srv/proyecto/"`, `su - externo -c "ls /srv/proyecto/"`
-# Creación del grupo y los usuarios
 
+### Creación del grupo y los usuarios
 ![Captura 1 Sprint2](img/Dylan-Caps-SO-Sprint2_Comandos/Captura%201%20Sprint2.jpeg)
 
 * Se ejecuta el comando `sudo groupadd proyecto`-
@@ -20,6 +20,7 @@ Comandos: `sudo groupadd proyecto`, `sudo useradd -m -s /bin/bash -g proyecto [u
 
 * Se ejecuta el comando `sudo useradd -m -s /bin/bash -g proyecto [usuario]`. Para Dylan, Katherin y Samuel
 * El usuario externo se crea sin el grupo `proyecto`, con el comando `sudo useradd -m -s /bin/bash externo`.
+* `sudo passwd -S [usuario]`. Muestra el estado de la cuenta (si tiene contraseña asignada).
 
 ![Captura Creacion usuarios](img/Dylan-Caps-SO-Sprint2_Comandos/Creacion%20usuarios.png)
 
@@ -38,11 +39,11 @@ Por otra parte se ejecutó `sudo usermod -g proyecto daniel` para cambiar su gru
 
 Para comprobar que todo este bien ejecutamos `for u in dylan daniel samuel katherin externo; do id $u; done` lo cual nos permite ver los usuarios que hemos creado y al gid que pertenecen. Como se puede apreciar los usuarios dylan, daniel, samuel y katherin pertenecen al gid=1001(proyecto) mientras que el usuario externo pertenece a su propio gid=1004(externo).
 
-**Captura creacion carpeta compartida y comprobación de acceso permitido y denegado**
+### Captura creacion carpeta compartida y comprobación de acceso permitido y denegado
 
 ![Captura 2 Sprint2](img/Dylan-Caps-SO-Sprint2_Comandos/Captura%202%20Sprint%202.png)
 
-* En esta captura se puede evidenciar la creacion de la carpeta compartida con el comando `sudo mkdir /srv/proyecto`
+* En esta captura se puede evidenciar la creación de la carpeta compartida con el comando `sudo mkdir -p /srv/proyecto`
 * Posteriormente se ejecuta el comando `sudo chown root:proyecto /srv/proyecto` con la intención de asignar a root como propietario y al grupo proyecto como grupo dueño de la carpeta.
 * Luego ejecutamos `sudo chmod 770 /srv/proyecto` para configurar permisos de lectura, escritura y ejecución (rwx) únicamente para el propietario (root) y para el grupo (proyecto), bloqueando por completo (---) a cualquier otro usuario.
 * `id [usuario]` lo ejecutamos para comprobar que el usuario, en este caso `dylan`, pertenezca al gid `1001` y esté en el grupo principal `proyecto`
@@ -52,9 +53,9 @@ Para comprobar que todo este bien ejecutamos `for u in dylan daniel samuel kathe
 * `su - externo -c "ls /srv/proyecto/"`. Intenta listar el contenido del directorio usando el usuario `externo` (que no pertenece al grupo proyecto), demostrando que el sistema responde con `Permiso denegado`.
 
 ## 2. sudo y permisos
-Otorgamos privilegios administrativos en Debian `(sudo` a `dylan`, verificamos que `externo` no tenga `sudo` y probamos `chmod` y `chown` sobre `/srv/proyecto/config.txt`.
+Otorgamos privilegios administrativos en Debian (`sudo`) a `dylan`, verificamos que `externo` no tenga `sudo` y probamos `chmod` y `chown` sobre `/srv/proyecto/config.txt`.
 
-Comandos:` sudo usermod -aG sudo dylan`, `sudo -l -U dylan`, `sudo -l -U externo`, `sudo touch /srv/proyecto/config.txt`, `sudo chmod 640 /srv/proyecto/config.txt`, `sudo chown dylan:proyecto /srv/proyecto/config.txt`, `ls -l /srv/proyecto/config.txt`, `su - externo -c "sudo lss /root"`
+Comandos: `sudo usermod -aG sudo dylan`, `sudo -l -U dylan`, `sudo -l -U externo`, `sudo touch /srv/proyecto/config.txt`, `sudo chmod 640 /srv/proyecto/config.txt`, `sudo chown dylan:proyecto /srv/proyecto/config.txt`, `ls -l /srv/proyecto/config.txt`, `su - externo -c "sudo ls /root"`
 
 ### sudo permitido, sudo negado, chmod y chown
   
@@ -94,12 +95,12 @@ Generamos el par de llaves en la VM gráfica, copiamos la pública a la consola 
 
 Comandos: `ip -4 addr show`, `ssh-keygen -t ed25519`, `ssh-copy-id [usuario]@[IP-consola]`, `ssh [usuario]@[IP-consola]`, `sudo apt update && sudo apt upgrade -y`.
 
-* **Primero, obtenemos la IP de la consola**
-Para saber la ip de la consola ejecutamos `ip -4 addr show` directamente en la terminal de la consola de Debian(g06-consola)
+### Primero, obtenemos la IP de la consola
+Para saber la ip de la consola ejecutamos `ip -4 addr show` directamente en la terminal de la consola de Debian (g06-consola)
 
 ![SSH 1 Sprint2](img/Dylan-Caps-SO-Sprint2_Comandos/Consola%20ip.png)
 
-* **Luego, generamos y copiamos la llave**
+### Luego, generamos y copiamos la llave
   
 ![SSH 1 Sprint2](img/Dylan-Caps-SO-Sprint2_Comandos/SSH%20Imagen%201.jpeg)
 
@@ -111,7 +112,7 @@ Para saber la ip de la consola ejecutamos `ip -4 addr show` directamente en la t
 ## 5. Script gráfico
 Creamos y dimos permisos de ejecución a `~/mi_script.sh` en `g06-grafica` para validar `$HOME/Documentos` y contar sus archivos mediante función, `if` y `for`, y configuramos su lanzador `.desktop` con pausa final (r) para ejecutarlo desde el entorno gráfico.
 
-Comandos: `nano ~/mi_script.sh`, `cat ~/mi_script.sh`,`chmod +x ~/mi_script.sh`, `ls -l ~/mi_script.sh`, `mkdir -p ~/.local/share/applications`, `nano ~/.local/share/applications/miscript.desktop`, `~/mi_script.sh`
+Comandos: `nano ~/mi_script.sh`, `cat ~/mi_script.sh`, `chmod +x ~/mi_script.sh`, `ls -l ~/mi_script.sh`, `mkdir -p ~/.local/share/applications`, `nano ~/.local/share/applications/miscript.desktop`, `~/mi_script.sh`
 
 ![Imagen 1-5. Script gráfico](img/Dylan-Caps-SO-Sprint2_Comandos/5.Script%20gráfico%20img1.jpeg)
 
@@ -190,16 +191,11 @@ fi
 
 ![Imagen 1-6. Script consola](img/Dylan-Caps-SO-Sprint2_Comandos/6.Script%20de%20consola%20img1.jpeg)
 
-* Con `ssh daniel@192.168.56.102` Se inicia sesión en la consola desde la VM gráfica para poder pegar el `codigo implementado en ~/backup.sh`
-
+* Con `ssh daniel@192.168.56.102` Se inicia sesión en la consola desde la VM gráfica para poder pegar el `codigo implementado en ~/backup.sh`.
 * Con `nano ~/backup.sh` abrimos el editor de texto en la consola para crear y guardar el código del script backup.sh en el directorio personal del usuario.
-
 * Con `chmod +x ~/backup.sh` Otorgamos permisos de ejecución (x) al archivo para que Linux permita correrlo directamente como un programa.
-
 * Con `./backup.sh /srv/proyecto` (caso exitoso) el script crea el archivo `.tar.gz` dentro de `~/respaldos` y termina con código de salida 0, lo que indica que todo salió bien.
-
 * Con `echo $?` se muestra el código de salida del último comando ejecutado (0 significa que terminó sin errores).
-
 * Con `~/backup.sh` (sin argumentos): Provoca el caso que falla a propósito para verificar que el script valide la entrada, muestre el mensaje de error y termine con un código distinto de cero (1).
 
 ![Imagen 2-6. Script consola](img/Dylan-Caps-SO-Sprint2_Comandos/6.Script%20de%20consola%20img2.jpeg)
@@ -315,7 +311,7 @@ Instalamos Docker Engine en `g06-consola` (Debian) siguiendo la guía oficial de
 * `sudo systemctl enable --now docker`. Con `enable` Docker arranca junto con el sistema y con `--now` se inicia de inmediato.
 * `systemctl status docker`. Muestra el estado del servicio.
 
-## Paso 6: Verificar la instalación
+### Paso 6: Verificar la instalación
 ![Captura Docker 8: docker version y docker run hello-world](https://github.com/user-attachments/assets/7ba678d1-47f6-415c-ac8d-3f9ff4bec33d)
 
 * `docker version`. Muestra las versiones del cliente y del servidor de Docker.
@@ -352,9 +348,9 @@ A continuación, presentamos el video de nuestro Sprint 2, donde cada integrante
 
 | Integrante | Qué hizo | Commits |
 | :--- | :--- | :--- |
-| Katherin | Creó las páginas del sitio, la plantilla y corrigió el formato | 4 |
-| Daniel | Configuró el firewall UFW en Debian, probé la conexión del puerto 8080 con curl desde openSUSE, subí las imágenes respectivas para la evidencia del apartado "Código del sprint" y modifique el apartado de que "hizo cada integrante"| 4 |
-| Dylan | Ejecutó los comandos en la máquina virtual de Debian para la creación de usuarios, otorgación de permisos y posteriormente la revisión de los mismos. Subí capturas al repositorio y armé el punto 1, 2, 4, 6 y 7 del Sprint 2 | 20 |
+| Katherin | Creó las páginas del sitio, la plantilla y corrigió el formato | 6 |
+| Daniel | Configuró el firewall UFW en Debian, probó la conexión del puerto 8080 con curl desde openSUSE, subió las imágenes respectivas para la evidencia del apartado "Código del sprint" y modificó el apartado de que "hizo cada integrante"| 4 |
+| Dylan | Ejecutó los comandos en la máquina virtual de Debian para la creación de usuarios, otorgación de permisos y posteriormente la revisión de los mismos. Subió capturas al repositorio y armó los puntos 1, 2, 4, 6 y 7 del Sprint 2 | 20 |
 | Samuel | Instalación de Docker Engine, capturas de imagen, pruebas con YAML | 15 |
 
 
