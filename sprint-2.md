@@ -109,9 +109,9 @@ Para saber la ip de la consola ejecutamos `ip -4 addr show` directamente en la t
 * Por último ejecutamos `sudo apt update && sudo apt upgrade -y` ya dentro de g06-consola, esto permite refrescar la lista de paquetes disponibles en los repositorios (apt update) y luego instalar las actualizaciones disponibles (apt upgrade -y) respondiendo automáticamente que sí (-y) a las confirmaciones.
 
 ## 5. Script gráfico
-Creamos un script en Bash que hace una tarea útil con archivos (función, if, ciclo y comentarios). Lo ejecutamos desde un lanzador `.desktop` con ícono.
+Creamos y dimos permisos de ejecución a `~/mi_script.sh` en `g06-grafica` para validar `$HOME/Documentos` y contar sus archivos mediante función, `if` y `for`, y configuramos su lanzador `.desktop` con pausa final (r) para ejecutarlo desde el entorno gráfico.
 
-Comandos: `nano ~/mi_script.sh`, `chmod +x ~/mi_script.sh`, `ls -l ~/mi_script.sh`, `mkdir -p ~/.local/share/applications`, `nano ~/.local/share/applications/miscript.desktop`, `~/mi_script.sh`
+Comandos: `nano ~/mi_script.sh`, `cat ~/mi_script.sh`,`chmod +x ~/mi_script.sh`, `ls -l ~/mi_script.sh`, `mkdir -p ~/.local/share/applications`, `nano ~/.local/share/applications/miscript.desktop`, `~/mi_script.sh`
 
 ![Imagen 1-5. Script gráfico](img/Dylan-Caps-SO-Sprint2_Comandos/5.Script%20gráfico%20img1.jpeg)
 
@@ -145,9 +145,9 @@ read -p "Presiona Enter para salir..."
 ```
 
 ## 6. Script de consola
-Script con un argumento, validaciones, mensajes claros y código de salida distinto de cero cuando falle. Hace copia de seguridad de `/srv/proyecto`.
+Creamos y dimos permisos de ejecución a `~/backup.sh` en `g06-consola` para respaldar en `.tar.gz` dentro de `~/respaldos` el directorio recibido por argumento, validando entradas y devolviendo códigos de salida distintos de cero ante error (`echo $?`).
 
-Comandos: `nano backup.sh`, `chmod +x backup.sh`, `./backup.sh /srv/proyecto`, `echo $?`, `./backup.sh` (caso que falla).
+Comandos: `ssh daniel@192.168.56.102`, `nano backup.sh`, `cat ~/backup.sh`,`chmod +x backup.sh`, `ls -l ~/backup.sh`,`./backup.sh /srv/proyecto`, `echo $?`, `./backup.sh` (caso que falla).
 
 * **Código implementado en `~/backup.sh`:**
 
@@ -205,9 +205,9 @@ fi
 ![Imagen 2-6. Script consola](img/Dylan-Caps-SO-Sprint2_Comandos/6.Script%20de%20consola%20img2.jpeg)
 
 ## 7. Procesos
-Mostramos `ps`, `top`, `pstree`, `pgrep`; usamos `kill`, `pkill`, `nice`, `renice`; leemos `/proc`. Mostramos procesos en estado R, S, T y Z usando el programa `zombi.py`.
+Inspeccionamos procesos, prioridades y `/proc`, enviamos señales con `kill` y ejecutamos `~/zombi.py` en `g06-consola` para evidenciar los estados `R` (ejecución), `S` (suspensión/espera), `T` (detenido) y `Z` (zombi / `<defunct>`).
 
-Comandos: `ps -eo pid,ppid,stat,comm`, `top`, `pstree -p`, `pgrep -l [proceso]`, `nice -n 10 [comando]`, `cat /proc/[PID]/status`, `renice 5 -p [PID]`,  `kill [PID]`, `kill -STOP [PID]`, `pkill -9 -f zombi.py`, `python3 ~/zombi.py [modo]`
+Comandos: `ssh daniel@192.168.56.102`, `nano ~/zombi.py`, `chmod +x ~/zombi.py`, `ps -eo pid,ppid,stat, comm | head -n 15`, `pgrep -l sshd`, `pstree -p | head -n 20`, `nice -n 10 sleep 120 &`, `cat /proc/1005/status | head -n 12`, `renice 5 -p 1005`, `kill 1025`, `python3 ~/zombi.py [modo] &`, `kill -STOP [PID]`, `ps -eo pid,ppid,stat,comm,args | grep -E "PID|[z]ombi.py|defunct"`
 
 ### Inspección inicial, búsqueda y árbol de procesos
 Desde la VM gráfica iniciamos sesión por SSH en la consola para crear el script con `nano ~/zombi.py` y darle permisos de ejecución con `chmod +x ~/zombi.py`:
