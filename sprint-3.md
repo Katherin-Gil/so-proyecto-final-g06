@@ -157,7 +157,7 @@ kubectl get pods
 
 ## 5. Sitio web
 
-Publicamos la documentación del proyecto con GitHub Pages: [Sitio del Grupo 06](katherin-gil.github.io/so-proyecto-final-g06/)
+Publicamos la documentación del proyecto con GitHub Pages: [Sitio del Grupo 06](https://katherin-gil.github.io/so-proyecto-final-g06/)
 El sitio contiene: portada, sprints, cuadro comparativo, conclusiones
 
 [Volver a la portada](./)
