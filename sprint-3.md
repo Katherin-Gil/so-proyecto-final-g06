@@ -40,8 +40,8 @@ docker images
 ```
 
 <img width="1378" height="941" alt="imagen" src="https://github.com/user-attachments/assets/c75238e1-ab6d-4cf3-b3dc-a997f751af98" />
-<img width="1378" height="941" alt="imagen" src="https://github.com/user-attachments/assets/9d5f8390-16d5-4ef1-b246-6f65c02935d5" />
-<img width="1378" height="941" alt="imagen" src="https://github.com/user-attachments/assets/9d2dee32-bd42-4fb3-bc43-3dfbe3a954b2" />
+<img width="1378" height="941" alt="imagen" src="https://github.com/user-attachments/assets/efa7c91e-93df-4d8d-9d5b-f0bc1a90a2f6" />
+
 
 
 ## Código del sprint
