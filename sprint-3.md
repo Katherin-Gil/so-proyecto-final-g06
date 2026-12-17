@@ -164,16 +164,12 @@ El sitio contiene: portada, sprints, cuadro comparativo, conclusiones
 
 ## Código del sprint
 
-Código asignado al Grupo 06: `YD06-KT8T`. Lo guardamos en el home del usuario principal de las dos VMs.
+Código del Grupo 06: `YD06-UXX3`. Lo guardamos en el home de `daniel` en las dos VMs y revisamos los recursos de `g06-consola` (2 CPU, 3 GB de RAM y espacio en `/var`) antes de montar Minikube.
 
-```bash
-cd ~
-echo "YD06-KT8T" > codigo_sprint3.txt
-cat codigo_sprint3.txt
-date
-```
+Comandos: `nproc && free -h && df -h /var && docker ps`, `echo "YD06-UXX3" > ~/codigo_sprint3.txt`, `cat ~/codigo_sprint3.txt`, `date`.
 
-![Captura 41]()
+![Codigo sprint 3 y recursos consola](img/codigo-consola-sprint03.jpeg)
+![Codigo sprint 3 grafica](img/codigo-grafica-sprint03.jpeg)
 
 ## Video del sprint 
 A continuación, presentamos el video de nuestro Sprint 3, donde cada integrante explica la parte que desarrolló:
@@ -185,6 +181,6 @@ A continuación, presentamos el video de nuestro Sprint 3, donde cada integrante
 | Integrante | Qué hizo | Commits |
 | :--- | :--- | :--- |
 | Katherin | Creó la estructura del sitio en GitHub y preparó la  plantilla del Sprint 3 | 1 |
-| Daniel |  |  |
+| Daniel | Guardado del código del Sprint 3 en ambas VMs, verificación de recursos en `g06-consola`, subida de evidencias y actualización de `sprint-3.md` | 2 |
 | Dylan |  |  |
 | Samuel |   |  |
