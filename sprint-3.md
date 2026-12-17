@@ -1,4 +1,4 @@
-<img width="1279" height="873" alt="imagen" src="https://github.com/user-attachments/assets/e50563ab-c5b4-45cf-93d0-c641c2cf8b73" /># Sprint 3 · Cierre
+## Sprint 3 · Cierre
 
 > Página del Sprint 3 del Grupo 06. Aquí documentamos lo que hicimos, los comandos usados y las capturas. [Volver al inicio](./)
 
