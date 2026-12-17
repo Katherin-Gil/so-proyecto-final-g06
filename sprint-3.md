@@ -12,6 +12,8 @@ Partimos de la imagen base de **Debian** (la misma familia que nuestra VM de con
 
 - **DOCKERFILE**
 <img width="1279" height="873" alt="imagen" src="https://github.com/user-attachments/assets/879f7660-b581-4a18-90da-704f6d26e462" />
+<img width="1920" height="1080" alt="imagen" src="https://github.com/user-attachments/assets/7b7f0c6c-8ba2-4280-b126-29d7312bd00a" />
+
 
 ```dockerfile
 # Imagen base: Debian slim (familia de nuestra VM de consola)
