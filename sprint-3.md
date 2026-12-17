@@ -1,4 +1,4 @@
-# Sprint 3 · Cierre
+<img width="1279" height="873" alt="imagen" src="https://github.com/user-attachments/assets/e50563ab-c5b4-45cf-93d0-c641c2cf8b73" /># Sprint 3 · Cierre
 
 > Página del Sprint 3 del Grupo 06. Aquí documentamos lo que hicimos, los comandos usados y las capturas. [Volver al inicio](./)
 
@@ -12,7 +12,8 @@ Partimos de la imagen base de **Debian** (la misma familia que nuestra VM de con
 
 - **DOCKERFILE**
 <img width="1279" height="873" alt="imagen" src="https://github.com/user-attachments/assets/879f7660-b581-4a18-90da-704f6d26e462" />
-<img width="1920" height="1080" alt="imagen" src="https://github.com/user-attachments/assets/7b7f0c6c-8ba2-4280-b126-29d7312bd00a" />
+<img width="1279" height="873" alt="imagen" src="https://github.com/user-attachments/assets/90ab515f-414e-4c20-8c05-15d332419580" />
+
 
 
 ```dockerfile
