@@ -10,22 +10,19 @@
 
 Partimos de la imagen base de **Debian** (la misma familia que nuestra VM de consola `g06-consola`). Con su gestor de paquetes (`apt`) instalamos git, curl, un editor (nano) y un compilador (build-essential), y creamos un usuario sin permisos de administrador, Cada instrucción lleva un comentario
 ```dockerfile
-# Imagen base: Debian slim (familia de nuestra VM de consola)
-FROM debian:12-slim
+# Imagen base asignada al grupo 6: AlmaLinux 9
+FROM almalinux:9
 
-# Herramientas pedidas: git, curl, editor (nano) y compilador (build-essential)
-RUN apt-get update && apt-get install -y \
-  git \
-  curl \
-  nano \
-  build-essential \
-  && rm -rf /var/lib/apt/lists/*
+# Instala git, curl, editor (nano) y compilador (gcc) con dnf
+RUN dnf -y install --allowerasing git curl nano gcc && dnf clean all
 
-# Usuarios sin permisos de administrador
+# Crea un usuario sin permisos de administrador
 RUN useradd -m -s /bin/bash estudiante
 
 # Desde aquí todo corre como ese usuario
 USER estudiante
+
+# Carpeta de trabajo del usuario
 WORKDIR /home/estudiante
 
 # Al iniciar el contenedor abre una terminal
