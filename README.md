@@ -48,6 +48,8 @@ La versión elegida y su verificación están en la [ficha de versión](plan/fic
 ## Conclusiones
 
 **Katherin:** Aprendí a gestionar un repositorio de GitHub y a coordinar el equipo para cumplir con los tiempos de entrega. Mi mayor dificultad fue organizar la documentación y asegurarme de que cada compañero subiera sus capturas con el formato correcto; lo solucioné creando una estructura clara en el repositorio y recordándoles las fechas de entrega. Haría distinto: empezar a organizar el repositorio y a asignar las tareas desde la primera semana, para no acumular tanto trabajo al final del semestre.
+**Daniel:** Aprendí a instalar y particionar manualmente máquinas virtuales en Linux (openSUSE y Debian), configurar redes NAT y solo-anfitrión con IP estática, administrar por SSH y asegurar puertos con el firewall UFW. Mi mayor dificultad fue evitar que el servidor de prueba en el puerto 8080 quedara ocupado al cerrar la sesión SSH y restaurar por error una instantánea antigua; lo solucioné liberando el puerto con `pkill`, usando pestañas separadas y verificando el estado y los recursos de cada VM. Haría distinto: crear una instantánea nueva al cerrar cada sprint para tener respaldos actualizados antes de seguir haciendo pruebas.
+
 
 ## Uso de inteligencia artificial
 
