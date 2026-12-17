@@ -12,7 +12,7 @@ Partimos de la imagen base de **Debian** (la misma familia que nuestra VM de con
 
 - **DOCKERFILE**
 <img width="1279" height="873" alt="imagen" src="https://github.com/user-attachments/assets/879f7660-b581-4a18-90da-704f6d26e462" />
-<img width="1279" height="873" alt="imagen" src="https://github.com/user-attachments/assets/90ab515f-414e-4c20-8c05-15d332419580" />
+<img width="1280" height="874" alt="imagen" src="https://github.com/user-attachments/assets/c337a445-c80b-41f9-bff0-c41a10c9ef32" />
 
 
 
