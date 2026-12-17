@@ -41,12 +41,8 @@ docker images
 
 <img width="1378" height="941" alt="imagen" src="https://github.com/user-attachments/assets/c75238e1-ab6d-4cf3-b3dc-a997f751af98" />
 <img width="1378" height="941" alt="imagen" src="https://github.com/user-attachments/assets/9d5f8390-16d5-4ef1-b246-6f65c02935d5" />
+<img width="1378" height="941" alt="imagen" src="https://github.com/user-attachments/assets/9d2dee32-bd42-4fb3-bc43-3dfbe3a954b2" />
 
-### DockerFile abierto en el repositorio
-![Captura 1]()
-
-### docker build terminando bien y docker images mostrando g06-debina, con prompt y fecha
-![Captura 2]()
 
 ## Código del sprint
 El docente publicó el código del grupo 06 en el campus: `YD06-KT8T`. Lo guardamos en el home del usuario principal de las dos VMs.
