@@ -39,6 +39,7 @@ docker build - t g06-debian:1.0.
 docker images
 ```
 
+<img width="1378" height="941" alt="imagen" src="https://github.com/user-attachments/assets/c75238e1-ab6d-4cf3-b3dc-a997f751af98" />
 <img width="1280" height="874" alt="imagen" src="https://github.com/user-attachments/assets/b0d017f1-c169-432a-a50d-649c8a035f3e" />
 
 ### DockerFile abierto en el repositorio
