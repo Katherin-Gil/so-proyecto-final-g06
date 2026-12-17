@@ -38,9 +38,8 @@ CMD ["bash"]
 docker build - t g06-debian:1.0.
 docker images
 ```
+<img width="1420" height="952" alt="imagen" src="https://github.com/user-attachments/assets/f079d333-411c-4293-9068-3d18923b479b" />
 
-<img width="1378" height="941" alt="imagen" src="https://github.com/user-attachments/assets/c75238e1-ab6d-4cf3-b3dc-a997f751af98" />
-<img width="1378" height="941" alt="imagen" src="https://github.com/user-attachments/assets/efa7c91e-93df-4d8d-9d5b-f0bc1a90a2f6" />
 
 
 
