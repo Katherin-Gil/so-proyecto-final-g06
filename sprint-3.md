@@ -10,7 +10,7 @@
 
 Partimos de la imagen base de **Debian** (la misma familia que nuestra VM de consola `g06-consola`). Con su gestor de paquetes (`apt`) instalamos git, curl, un editor (nano) y un compilador (build-essential), y creamos un usuario sin permisos de administrador, Cada instrucción lleva un comentario
 
-*DOCKERFILE
+- DOCKERFILE
 <img width="1279" height="873" alt="imagen" src="https://github.com/user-attachments/assets/879f7660-b581-4a18-90da-704f6d26e462" />
 
 ```dockerfile
