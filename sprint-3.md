@@ -9,11 +9,6 @@
 ## 1. Dockerfile
 
 Partimos de la imagen base de **Debian** (la misma familia que nuestra VM de consola `g06-consola`). Con su gestor de paquetes (`apt`) instalamos git, curl, un editor (nano) y un compilador (build-essential), y creamos un usuario sin permisos de administrador, Cada instrucción lleva un comentario
-
-- **DOCKERFILE**
-<img width="1279" height="873" alt="imagen" src="https://github.com/user-attachments/assets/879f7660-b581-4a18-90da-704f6d26e462" />
-<img width="1280" height="874" alt="imagen" src="https://github.com/user-attachments/assets/c337a445-c80b-41f9-bff0-c41a10c9ef32" />
-
 ```dockerfile
 # Imagen base: Debian slim (familia de nuestra VM de consola)
 FROM debian:12-slim
@@ -36,13 +31,18 @@ WORKDIR /home/estudiante
 # Al iniciar el contenedor abre una terminal
 CMD ["bash"]
 ```
-<img width="1280" height="874" alt="imagen" src="https://github.com/user-attachments/assets/b0d017f1-c169-432a-a50d-649c8a035f3e" />
+- 
+<img width="1279" height="873" alt="imagen" src="https://github.com/user-attachments/assets/879f7660-b581-4a18-90da-704f6d26e462" />
+<img width="1280" height="874" alt="imagen" src="https://github.com/user-attachments/assets/c337a445-c80b-41f9-bff0-c41a10c9ef32" />
+- 
 
 - **Comandos:**
 ```bash
 docker build - t g06-debian:1.0.
 docker images
 ```
+
+<img width="1280" height="874" alt="imagen" src="https://github.com/user-attachments/assets/b0d017f1-c169-432a-a50d-649c8a035f3e" />
 
 ### DockerFile abierto en el repositorio
 ![Captura 1]()
