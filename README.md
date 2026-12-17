@@ -48,6 +48,7 @@ La versión elegida y su verificación están en la [ficha de versión](plan/fic
 ## Conclusiones
 
 **Katherin:** Aprendí a gestionar un repositorio de GitHub y a coordinar el equipo para cumplir con los tiempos de entrega. Mi mayor dificultad fue organizar la documentación y asegurarme de que cada compañero subiera sus capturas con el formato correcto; lo solucioné creando una estructura clara en el repositorio y recordándoles las fechas de entrega. Haría distinto: empezar a organizar el repositorio y a asignar las tareas desde la primera semana, para no acumular tanto trabajo al final del semestre.
+
 **Daniel:** Aprendí a instalar y particionar manualmente máquinas virtuales en Linux (openSUSE y Debian), configurar redes NAT y solo-anfitrión con IP estática, administrar por SSH y asegurar puertos con el firewall UFW. Mi mayor dificultad fue evitar que el servidor de prueba en el puerto 8080 quedara ocupado al cerrar la sesión SSH y restaurar por error una instantánea antigua; lo solucioné liberando el puerto con `pkill`, usando pestañas separadas y verificando el estado y los recursos de cada VM. Haría distinto: crear una instantánea nueva al cerrar cada sprint para tener respaldos actualizados antes de seguir haciendo pruebas.
 
 
@@ -55,7 +56,8 @@ La versión elegida y su verificación están en la [ficha de versión](plan/fic
 
 En este proyecto utilizamos herramientas de IA (como DeepSeek) únicamente como apoyo para:
 1. Entender mensajes de error específicos (por ejemplo, al configurar el firewall o al instalar Docker).
-2. Revisar la ortografía y redacción de este README y de las páginas del sitio.
+2. Diagnosticar y resolver fallos inesperados en las máquinas virtuales (como cuando `g06-grafica` no iniciaba, se quedaba en pantalla negra con avisos del kernel o presentaba comportamientos inusuales).
+3. Revisar la ortografía y redacción de este README y de las páginas del sitio.
 
 **Declaración:** Todas las evidencias (capturas, videos, ejecuciones en vivo) y las explicaciones técnicas fueron producidas por nosotros. La IA no se usó para generar imágenes, videos, voces ni para redactar las explicaciones de los sprints. 
 
