@@ -51,6 +51,9 @@ La versión elegida y su verificación están en la [ficha de versión](plan/fic
 
 **Daniel:** Aprendí a instalar y particionar manualmente máquinas virtuales en Linux (openSUSE y Debian), configurar redes NAT y solo-anfitrión con IP estática, administrar por SSH y asegurar puertos con el firewall UFW. Mi mayor dificultad fue evitar que el servidor de prueba en el puerto 8080 quedara ocupado al cerrar la sesión SSH y restaurar por error una instantánea antigua; lo solucioné liberando el puerto con `pkill`, usando pestañas separadas y verificando el estado y los recursos de cada VM. Haría distinto: crear una instantánea nueva al cerrar cada sprint para tener respaldos actualizados antes de seguir haciendo pruebas.
 
+**Dylan:** Aprendí a conectar las máquinas virtuales por SSH con llaves para administrar nuestra consola `g06-consola` de forma remota, a gestionar usuarios, grupos y permisos en nuestra carpeta `proyecto` restringiendo accesos sin privilegios, y a automatizar tareas con scripts en Bash. Además de monitorear procesos y estados (R, S, T y Z). 
+Una dificultad fue comprender cómo sudo bloquea la ejecución en pruebas no interactivas antes de evaluar el comando interno, lo cual solucioné verificando primero los privilegios con `sudo -l -U` y documentando la causa real. 
+Si volviera a hacer el proyecto, ejecutaría date en cada captura desde el inicio y mantendría una lista exacta de los comandos por punto para evitar correcciones de último momento.
 
 ## Uso de inteligencia artificial
 
