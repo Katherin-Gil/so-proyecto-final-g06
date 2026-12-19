@@ -95,7 +95,8 @@ kubectl get nodes
 ```
 
 ### Nodo en estado Ready
-<img width="1280" height="583" alt="imagen" src="https://github.com/user-attachments/assets/61dc5471-df00-4483-9216-1c9b3b716a9f" />
+<img width="1280" height="800" alt="imagen" src="https://github.com/user-attachments/assets/367ba792-a7c1-4a37-b060-bdef72063990" />
+
 
 ### Deployment con 2 réplicas
 
