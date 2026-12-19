@@ -186,7 +186,7 @@ En la siguiente captura se evidencia que se ha elaborado la creacion de 3 llaves
 ## Video del sprint 
 A continuación, presentamos el video de nuestro Sprint 3, donde cada integrante explica la parte que desarrolló:
 
-[Enlace del video de YouTube aquí]()
+https://youtu.be/UJkAAEGCtg8
 
 ## Lo que hizo cada integrante en este sprint
 
