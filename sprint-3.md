@@ -173,4 +173,4 @@ https://youtu.be/UJkAAEGCtg8
 | Katherin | Creó la estructura del sitio en GitHub y preparó la  plantilla del Sprint 3 | 2 |
 | Daniel | Guardado del código del Sprint 3 en ambas VMs, verificación de recursos en `g06-consola`, subida de evidencias y actualización de `sprint-3.md` | 2 |
 | Dylan | Me encargué de la verificación remota por SSH en `g06-consola` de los usuarios, permisos de `/srv/proyecto`, privilegios `sudo`, `llaves ed25519` y `scripts`. | 2 |
-| Samuel |   |  |
+| Samuel | Me encargue de la creacion del docker file, contenedores, docker hub, kubenete y uso de minikube  | 16 |
