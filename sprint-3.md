@@ -59,9 +59,10 @@ Ejecutamos un contenedor interactivo con nuestra imagen y probamos cada comando.
 | `docker inspect g06` | Muestra su configuración completa (red, usuario, rutas) |
 
 ### Comandos, resultado, prompt y fecha
-![Captura 3]()
-![Captura 4]()
-![Captura 5]()
+<img width="1280" height="800" alt="imagen" src="https://github.com/user-attachments/assets/a7088523-0022-4db0-85a8-2a8374875c7c" />
+<img width="1280" height="800" alt="imagen" src="https://github.com/user-attachments/assets/5e16af51-9fcd-4de6-8be0-a52e435c0a93" />
+<img width="1280" height="800" alt="imagen" src="https://github.com/user-attachments/assets/9f41e42a-54ef-43b0-a672-1991c6488681" />
+
 
 ## 3. Docker Hub
 
