@@ -1,4 +1,4 @@
-## Sprint 3 · Cierre
+# Sprint 3 · Cierre
 
 > Página del Sprint 3 del Grupo 06. Aquí documentamos lo que hicimos, los comandos usados y las capturas. [Volver al inicio](./)
 
@@ -8,7 +8,8 @@
 
 ## 1. Dockerfile
 
-Partimos de la imagen base de **Debian** (la misma familia que nuestra VM de consola `g06-consola`). Con su gestor de paquetes (`apt`) instalamos git, curl, un editor (nano) y un compilador (build-essential), y creamos un usuario sin permisos de administrador, Cada instrucción lleva un comentario
+Partimos de la imagen base asignada al grupo 06: **AlamaLinux 9.8**. Con su gestor de paquetes (`dnf`) instalamos git, curl, un editor (`nano`) y un compilador (`gcc`), y creamos un usuario sin permisos de administrador. Cada instrucción lleva un comentario.
+
 ```dockerfile
 # Imagen base asignada al grupo 6: AlmaLinux 9
 FROM almalinux:9
@@ -35,28 +36,25 @@ CMD ["bash"]
 
 - **Comandos:**
 ```bash
-docker build - t g06-debian:1.0.
+docker build -t g06-debian:1.0.
 docker images
 ```
 <img width="1420" height="952" alt="imagen" src="https://github.com/user-attachments/assets/f079d333-411c-4293-9068-3d18923b479b" />
 
-
-
-
 ## Código del sprint
-El docente publicó el código del grupo 06 en el campus: `YD06-KT8T`. Lo guardamos en el home del usuario principal de las dos VMs.
+El docente publicó el código del grupo 06 en el campus: `YD06-UXX3`. Lo guardamos en el home del usuario principal de las dos VMs.
 
 ## 2. Contenedor
 
-Ejecutamos in contenedor interactivo con nuestra imagen u probamos cada comando
+Ejecutamos un contenedor interactivo con nuestra imagen y probamos cada comando.
 
 | Comando | Qué hace | 
 | :--- | :--- | 
-| `docker run -it --name g06 g06-debian:1.0` | Crea y arranca el contenedor con una terminal |
-| `docker ps -a` | Listas los contenedores, también los detenidos |
+| `docker run -it --name g06 g06-almalinux:1.0` | Crea y arranca el contenedor con una terminal |
+| `docker ps -a` | Lista los contenedores, también los detenidos |
 | `docker exec -it g06 bash` | Abre otra terminal en un contenedor que ya está corriendo |
-| `docker logs g06` | Muestra lo que el contenedor escribió en su salda |
-| `docker stop 06` | Detiene el contenedor |
+| `docker logs g06` | Muestra lo que el contenedor escribió en su salida |
+| `docker stop g06` | Detiene el contenedor |
 | `docker rm g06` | Elimina el contenedor detenido |
 | `docker inspect g06` | Muestra su configuración completa (red, usuario, rutas) |
 
@@ -71,10 +69,10 @@ Etiquetamos la imagen, la publicamos, borramos la copia local y la descargamos d
 
 ```bash
 docker login
-docker tag g06-debian:1.0 USUARIO/g06-debian:1.0
-docker push USUARIO/g06-debian:1.0
-docker rmi USUARIO/g06-debian:1.0
-docker pull USUARIO/g06-debian:1.0
+docker tag g06-debian:1.0 USUARIO/g06-almalinux:1.0
+docker push USUARIO/g06-almalinux:1.0
+docker rmi USUARIO/g06-almalinux:1.0
+docker pull USUARIO/g06-almalinux:1.0
 ```
 
 El README de la imagen en Docker Hub indica el nombre del grupo, la distribución base, las herramientas instaladas y el comando `docker run` para usarla.
@@ -94,7 +92,7 @@ El README de la imagen en Docker Hub indica el nombre del grupo, la distribució
 ## 4. Kubernetes
 
 ```bash
-minikube start --dirver=docker
+minikube start --driver=docker
 kubectl get nodes
 ```
 
@@ -107,7 +105,7 @@ kubectl get nodes
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: g06-deplyoment
+  name: g06-deployment
 spec:
   replicas: 2
   selector:
@@ -119,8 +117,8 @@ spec:
         app: g06
     spec:
       containers:
-        - name: g06
-        image: USUARIO/g06-debian:1.0
+        -name: g06
+        image: USUARIO/g06-almalinux:1.0
         command: ["sleep", "infinity"]
 ```
 
@@ -156,7 +154,7 @@ kubectl get pods
 ## 5. Sitio web
 
 Publicamos la documentación del proyecto con GitHub Pages: [Sitio del Grupo 06](https://katherin-gil.github.io/so-proyecto-final-g06/)
-El sitio contiene: portada, sprints, cuadro comparativo, conclusiones
+El sitio contiene: portada, sprints, cuadro comparativo, conclusiones y declaración de uso de IA.
 
 [Volver a la portada](./)
 
@@ -178,7 +176,7 @@ A continuación, presentamos el video de nuestro Sprint 3, donde cada integrante
 
 | Integrante | Qué hizo | Commits |
 | :--- | :--- | :--- |
-| Katherin | Creó la estructura del sitio en GitHub y preparó la  plantilla del Sprint 3 | 1 |
+| Katherin | Creó la estructura del sitio en GitHub y preparó la  plantilla del Sprint 3 | 2 |
 | Daniel | Guardado del código del Sprint 3 en ambas VMs, verificación de recursos en `g06-consola`, subida de evidencias y actualización de `sprint-3.md` | 2 |
 | Dylan |  |  |
 | Samuel |   |  |
