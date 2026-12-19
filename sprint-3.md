@@ -126,7 +126,7 @@ kubectl apply -f deployment.yaml
 kubectl get pods -o wide
 ```
 
-![Captura 11]()
+<img width="1209" height="134" alt="imagen" src="https://github.com/user-attachments/assets/dd940cba-3bfa-45f7-94f3-de015d6cd51c" />
 
 ### Dentro del pod
 
