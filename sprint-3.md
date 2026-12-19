@@ -79,16 +79,33 @@ docker pull USUARIO/g06-almalinux:1.0
 El README de la imagen en Docker Hub indica el nombre del grupo, la distribución base, las herramientas instaladas y el comando `docker run` para usarla.
 
 ### push terminado
-![Captura 6]()
+<img width="1920" height="1080" alt="imagen" src="https://github.com/user-attachments/assets/1acaf0b6-f123-4195-b8c7-0b99e09df1b4" />
 
 ### Página pública de la imagen en Docker Hub, con la URL a la vista
-![Captura 7]()
+<img width="1920" height="1080" alt="imagen" src="https://github.com/user-attachments/assets/c1bc15e5-11a8-4d03-b0a2-2dc03014db8f" />
 
 ### pull después de borrar la imagen local
-![Captura 8]()
+<img width="1920" height="1080" alt="imagen" src="https://github.com/user-attachments/assets/77b0bb91-2331-46ec-8695-623c4a0468e5" />
 
 ### README de la imagen
-![Captura 9]()
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: g06-deploy
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: g06
+  template:
+    metadata:
+      labels:
+        app: g06
+    spec:
+      containers:
+      - name: g06
+        image: TU_USUARIO/g06-alma:1.0
+        command: ["sleep", "infinity"]
 
 ## 4. Kubernetes
 
