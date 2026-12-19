@@ -88,7 +88,7 @@ El README de la imagen en Docker Hub indica el nombre del grupo, la distribució
 <img width="1920" height="1080" alt="imagen" src="https://github.com/user-attachments/assets/77b0bb91-2331-46ec-8695-623c4a0468e5" />
 
 ### README de la imagen
-apiVersion: apps/v1
+`apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: g06-deploy
