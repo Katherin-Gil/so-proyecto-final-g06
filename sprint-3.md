@@ -131,7 +131,7 @@ kubectl get pods -o wide
 ### Dentro del pod
 
 ```bash
-kubectl exec -it NOMBRE-DEL-POD -- bash
+kubectl exec -it g06-deployment-796bfbfcb8-bf5d5 -- bash
 git --version
 whoami
 exit
