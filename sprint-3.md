@@ -196,5 +196,5 @@ A continuación, presentamos el video de nuestro Sprint 3, donde cada integrante
 | :--- | :--- | :--- |
 | Katherin | Creó la estructura del sitio en GitHub y preparó la  plantilla del Sprint 3 | 2 |
 | Daniel | Guardado del código del Sprint 3 en ambas VMs, verificación de recursos en `g06-consola`, subida de evidencias y actualización de `sprint-3.md` | 2 |
-| Dylan |  |  |
+| Dylan | me encargué de la verificación remota por SSH en `g06-consola` de los usuarios, permisos de `/srv/proyecto`, privilegios `sudo`, `llaves ed25519` y `scripts`. | 2 |
 | Samuel |   |  |
