@@ -87,26 +87,6 @@ El README de la imagen en Docker Hub indica el nombre del grupo, la distribució
 ### pull después de borrar la imagen local
 <img width="1920" height="1080" alt="imagen" src="https://github.com/user-attachments/assets/77b0bb91-2331-46ec-8695-623c4a0468e5" />
 
-### README de la imagen
-`apiVersion: apps/v1
-kind: Deployment
-metadata:
-  name: g06-deploy
-spec:
-  replicas: 2
-  selector:
-    matchLabels:
-      app: g06
-  template:
-    metadata:
-      labels:
-        app: g06
-    spec:
-      containers:
-      - name: g06
-        image: TU_USUARIO/g06-alma:1.0
-        command: ["sleep", "infinity"]
-
 ## 4. Kubernetes
 
 ```bash
@@ -136,7 +116,7 @@ spec:
     spec:
       containers:
         -name: g06
-        image: USUARIO/g06-almalinux:1.0
+        image: monarcadt/g06-almalinux:1.0
         command: ["sleep", "infinity"]
 ```
 
