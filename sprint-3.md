@@ -127,29 +127,6 @@ kubectl get pods -o wide
 ```
 <img width="1209" height="134" alt="imagen" src="https://github.com/user-attachments/assets/2480862c-5ace-451b-9858-1b528f12ad25" />
 
-
-### Dentro del pod
-
-```bash
-kubectl exec -it g06-deployment-796bfbfcb8-bf5d5 -- bash
-git --version
-whoami
-exit
-```
-
-![Captura 12]()
-
-### Escalar y borrar un pod
-
-```bash
-kubectl scale deployment g06-deploymnet --replicas=4
-kubectl get pods
-kubectl delete pod NOMBRE-DEL-POD
-kubectl get pods
-```
-
-![Captura 13]()
-
 ## 5. Sitio web
 
 Publicamos la documentación del proyecto con GitHub Pages: [Sitio del Grupo 06](https://katherin-gil.github.io/so-proyecto-final-g06/)
