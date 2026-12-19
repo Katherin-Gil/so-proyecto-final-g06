@@ -167,6 +167,24 @@ Comandos: `nproc && free -h && df -h /var && docker ps`, `echo "YD06-UXX3" > ~/c
 ![Codigo sprint 3 y recursos consola](img/codigo-consola-sprint03.jpeg)
 ![Codigo sprint 3 grafica](img/codigo-grafica-sprint03.jpeg)
 
+## Verificaciones Sprint 2
+
+### Usuarios y grupo
+
+En la siguiente captura se verifica de forma remota (vía SSH desde `g06-grafica` hacia `g06-consola`) que los usuarios, el grupo y los permisos funcionan correctamente: `dylan` pertenece a los grupos `proyecto` y `sudo`, `externo` está aislado sin privilegios sobre ellos, y el directorio `/srv/proyecto` pertenece a `root:proyecto` con permisos `770 (drwxrwx---)`.
+
+![usuarios y grupo.Verificacion](img/Dylan-Caps-SO-Sprint3_Comandos/Usuarios.jpeg)
+
+### Sudo y permisos
+En la siguiente captura se verifica de forma remota en `g06-consola` que el usuario `dylan` cuenta con privilegios completos de sudo `(ALL : ALL) ALL`, mientras que externo tiene denegado su uso. Además, se comprueba que el directorio `~/.ssh/`de daniel conserva sus llaves `ed25519` y `authorized_key`s con permisos seguros `(700 y 600)`, y que los scripts `backup.sh` y `zombi.py` existen con permisos de ejecución.
+
+![usuarios y grupo.Verificacion](img/Dylan-Caps-SO-Sprint3_Comandos/SudoPermisos.jpeg)
+
+### Llaves
+En la siguiente captura se evidencia que se ha elaborado la creacion de 3 llaves, dos llaves asociadas a `daniel@g06-grafica` y una a `daniel@g06-consola`. Esto prueba que el acceso sin contraseña por llave está habilitado para esas máquinas (aunque en el archivo aparecen dos entradas etiquetadas con `daniel@g06-grafica`).
+
+![usuarios y grupo.Verificacion](img/Dylan-Caps-SO-Sprint3_Comandos/Verificacion%20llaves.jpeg)
+
 ## Video del sprint 
 A continuación, presentamos el video de nuestro Sprint 3, donde cada integrante explica la parte que desarrolló:
 
